@@ -1,0 +1,125 @@
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+
+linters:
+  enable:
+    - asciicheck
+    - bodyclose
+    - depguard
+    - dogsled
+    - dupl
+    - errcheck
+    - exhaustive
+    - funlen
+    - gochecknoinits
+    - goconst
+    - gocritic
+    - gocyclo
+    - gofmt
+    - goimports
+    - goprintffuncname
+    - gosec
+    - gosimple
+    - govet
+    - ineffassign
+    - misspell
+    - nakedret
+    - noctx
+    - nolintlint
+    - staticcheck
+    - stylecheck
+    - typecheck
+    - unconvert
+    - unparam
+    - unused
+    - whitespace
+
+linters-settings:
+  depguard:
+    rules:
+      main:
+        files:
+          - "cmd/server/main.go"
+        allow:
+          - $standard
+          - "user-service/internal/config"
+          - "user-service/internal/db"
+          - "user-service/internal/handler"
+          - "user-service/internal/repository"
+          - "user-service/internal/service"
+          - "user-service/internal/auth"
+          - "user-service/internal/transport/kafka"
+          - "user-service/pkg/user_service"
+          - "google.golang.org/grpc"
+      domain:
+        files:
+          - "internal/domain/**"
+        allow:
+          - $standard
+          - "github.com/google/uuid"
+          - "gorm.io/gorm"
+      config:
+        files:
+          - "internal/config/**"
+        allow:
+          - $standard
+          - "github.com/ilyakaznacheev/cleanenv"
+      db:
+        files:
+          - "internal/db/**"
+        allow:
+          - $standard
+          - "gorm.io/driver/postgres"
+          - "gorm.io/gorm"
+          - "user-service/internal/domain"
+      repository:
+        files:
+          - "internal/repository/**"
+        allow:
+          - $standard
+          - "gorm.io/gorm"
+          - "user-service/internal/domain"
+      service:
+        files:
+          - "internal/service/**"
+        allow:
+          - $standard
+          - "github.com/google/uuid"
+          - "google.golang.org/grpc"
+          - "google.golang.org/protobuf"
+          - "user-service/internal/config"
+          - "user-service/internal/domain"
+          - "user-service/internal/repository"
+          - "user-service/internal/auth"
+          - "user-service/internal/transport/kafka"
+          - "user-service/pkg/user_service"
+      handler:
+        files:
+          - "internal/handler/**"
+        allow:
+          - $standard
+          - "google.golang.org/grpc"
+          - "google.golang.org/protobuf"
+          - "user-service/internal/service"
+          - "user-service/pkg/user_service"
+          - "user-service/internal/auth"
+      auth:
+        files:
+          - "internal/auth/**"
+        allow:
+          - $standard
+          - "github.com/golang-jwt/jwt/v5"
+      transport:
+        files:
+          - "internal/transport/**"
+        allow:
+          - $standard
+          - "github.com/segmentio/kafka-go"
+          - "user-service/internal/config"
+          - "user-service/internal/domain"
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0

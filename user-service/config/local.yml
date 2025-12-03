@@ -1,0 +1,23 @@
+env: "local"
+grpc:
+  port: 50051
+postgresql:
+  dsn: "host=localhost user=user password=password dbname=user_db port=5432 sslmode=disable"
+kafka:
+  brokers:
+    - "localhost:9092"
+  notifications_topic: "notifications"
+
+rate_limiter:
+  enabled: true
+  rps: 10
+  burst: 20
+
+jwt:
+  access_token_ttl: 24h
+  refresh_token_ttl: 720h # 30 дней
+
+token:
+  confirmation_length: 32
+  reset_length: 32
+  refresh_length: 32

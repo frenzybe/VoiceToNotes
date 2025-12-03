@@ -1,0 +1,8 @@
+env: local
+grpc:
+  port: 50052
+http:
+  port: 8080 # This port is only used if grpc-gateway is implemented, which is not the case for media-service.
+
+jwt:
+  secret: supersecretjwtkeythatisatleast32charslong

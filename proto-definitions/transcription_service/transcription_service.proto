@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package transcription_service;
+
+option go_package = "pkg/transcription_service";
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+// The transcription service definition.
+service TranscriptionService {
+  // Get transcription status and result by media ID
+  rpc GetTranscription(GetTranscriptionRequest) returns (GetTranscriptionResponse) {
+    option (google.api.http) = {
+      get: "/v1/transcriptions/{media_id}"
+    };
+  }
+
+  // Confirm a transcription after user review and editing
+  rpc ConfirmTranscription(ConfirmTranscriptionRequest) returns (google.protobuf.Empty) {
+     option (google.api.http) = {
+      put: "/v1/transcriptions/{id}/confirm"
+      body: "*"
+    };
+  }
+}
+
+message GetTranscriptionRequest {
+  string media_id = 1;
+}
+
+message GetTranscriptionResponse {
+  enum Status {
+    PENDING = 0;
+    IN_PROGRESS = 1;
+    AWAITING_REVIEW = 2;
+    CONFIRMED = 3;
+    FAILED = 4;
+  }
+  
+  string id = 1;
+  string media_id = 2;
+  Status status = 3;
+  string result_json = 4; // The result as a JSON string
+  string error_message = 5;
+}
+
+message ConfirmTranscriptionRequest {
+  string id = 1; // The ID of the transcription record itself
+  string corrected_json = 2; // The user-corrected result as a JSON string
+}

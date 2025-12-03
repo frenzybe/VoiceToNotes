@@ -1,0 +1,65 @@
+// Copyright 2015 Google LLC
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package google.api;
+
+import "google/api/http.proto";
+import "google/protobuf/descriptor.proto";
+
+option go_package = "google.golang.org/genproto/googleapis/api/annotations;annotations";
+option java_multiple_files = true;
+option java_outer_classname = "AnnotationsProto";
+option java_package = "com.google.api";
+option objc_class_prefix = "GAPI";
+
+// A tuple that describes a `google.api.HttpRule` and comment. The work flow is
+// as follows:
+//
+// 1. If a comment contains the text `BEGIN_HTTP_RULE`, its content until the
+//    matching `END_HTTP_RULE` is treated as a `google.api.HttpRule` in YAML
+//    format. `HttpRule`s specified this way are added to the list of rules
+//    obtained via the `google.api.http` field.
+// 2. The `google.api.http` field always takes precedence over `HttpRule`s
+//    defined in comments. This means that if a method has both a field
+//    `google.api.http` and a `HttpRule` defined via comments, only the field
+//    `google.api.http` is used.
+//
+// This allows services to specify `HttpRule`s for methods with an API that
+// cannot be expressed via `google.api.http` in a backwards compatible way.
+//
+// Example:
+//
+//    service Foo {
+//      rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty) {
+//        // BEGIN_HTTP_RULE
+//        // get: "/v1/bar"
+//        // END_HTTP_RULE
+//      }
+//    }
+//
+// This is equivalent to:
+//
+//    service Foo {
+//      rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty) {
+//        option (google.api.http) = {
+//          get: "/v1/bar"
+//        };
+//      }
+//    }
+extend google.protobuf.MethodOptions {
+  // See `HttpRule`.
+  google.api.HttpRule http = 72295728;
+}

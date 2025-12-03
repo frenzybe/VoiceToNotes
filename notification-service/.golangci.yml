@@ -1,0 +1,88 @@
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+
+linters:
+  enable:
+    - asciicheck
+    - bodyclose
+    - depguard
+    - dogsled
+    - dupl
+    - errcheck
+    - exhaustive
+    - funlen
+    - gochecknoinits
+    - goconst
+    - gocritic
+    - gocyclo
+    - gofmt
+    - goimports
+    - goprintffuncname
+    - gosec
+    - gosimple
+    - govet
+    - ineffassign
+    - misspell
+    - nakedret
+    - noctx
+    - nolintlint
+    - staticcheck
+    - stylecheck
+    - typecheck
+    - unconvert
+    - unparam
+    - unused
+    - whitespace
+
+linters-settings:
+  depguard:
+    rules:
+      main:
+        files:
+          - "cmd/server/main.go"
+        allow:
+          - $standard
+          - "notification-service/internal/config"
+          - "notification-service/internal/domain"
+          - "notification-service/internal/email"
+          - "notification-service/internal/kafka"
+      dlq_handler:
+        files:
+          - "cmd/dlq-handler/main.go"
+        allow:
+          - $standard
+          - "notification-service/internal/config"
+          - "notification-service/internal/email"
+          - "notification-service/internal/kafka"
+      config:
+        files:
+          - "internal/config/**"
+        allow:
+          - $standard
+          - "github.com/ilyakaznacheev/cleanenv"
+      domain:
+        files:
+          - "internal/domain/**"
+        allow:
+          - $standard
+      email:
+        files:
+          - "internal/email/**"
+        allow:
+          - $standard
+          - "notification-service/internal/config"
+          - "notification-service/internal/domain"
+      kafka:
+        files:
+          - "internal/kafka/**"
+        allow:
+          - $standard
+          - "github.com/segmentio/kafka-go"
+          - "notification-service/internal/config"
+          - "notification-service/internal/domain"
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0

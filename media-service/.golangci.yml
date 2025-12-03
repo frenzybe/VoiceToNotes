@@ -1,0 +1,121 @@
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+
+linters:
+  enable:
+    - asciicheck
+    - bodyclose
+    - depguard
+    - dogsled
+    - dupl
+    - errcheck
+    - exhaustive
+    - funlen
+    - gochecknoinits
+    - goconst
+    - gocritic
+    - gocyclo
+    - gofmt
+    - goimports
+    - goprintffuncname
+    - gosec
+    - gosimple
+    - govet
+    - ineffassign
+    - misspell
+    - nakedret
+    - noctx
+    - nolintlint
+    - staticcheck
+    - stylecheck
+    - typecheck
+    - unconvert
+    - unparam
+    - unused
+    - whitespace
+
+linters-settings:
+  depguard:
+    rules:
+      main:
+        files:
+          - "cmd/server/main.go"
+        allow:
+          - $standard
+          - "media-service/internal/config"
+          - "media-service/internal/db"
+          - "media-service/internal/handler"
+          - "media-service/internal/handler/middleware"
+          - "media-service/internal/repository"
+          - "media-service/internal/service"
+          - "media-service/internal/storage"
+          - "media-service/pkg/media_service"
+          - "google.golang.org/grpc"
+      domain:
+        files:
+          - "internal/domain/**"
+        allow:
+          - $standard
+          - "github.com/google/uuid"
+          - "gorm.io/gorm"
+      config:
+        files:
+          - "internal/config/**"
+        allow:
+          - $standard
+          - "github.com/ilyakaznacheev/cleanenv"
+      db:
+        files:
+          - "internal/db/**"
+        allow:
+          - $standard
+          - "gorm.io/driver/postgres"
+          - "gorm.io/gorm"
+          - "media-service/internal/domain"
+      repository:
+        files:
+          - "internal/repository/**"
+        allow:
+          - $standard
+          - "gorm.io/gorm"
+          - "media-service/internal/domain"
+      storage:
+        files:
+          - "internal/storage/**"
+        allow:
+          - $standard
+          - "github.com/minio/minio-go/v7"
+          - "media-service/internal/config"
+      service:
+        files:
+          - "internal/service/**"
+        allow:
+          - $standard
+          - "fmt"
+          - "github.com/google/uuid"
+          - "github.com/minio/minio-go/v7"
+          - "google.golang.org/grpc"
+          - "google.golang.org/protobuf"
+          - "media-service/internal/config"
+          - "media-service/internal/domain"
+          - "media-service/internal/handler/middleware"
+          - "media-service/internal/repository"
+          - "media-service/internal/storage"
+          - "media-service/pkg/media_service"
+      handler:
+        files:
+          - "internal/handler/**"
+        allow:
+          - $standard
+          - "fmt"
+          - "google.golang.org/grpc"
+          - "google.golang.org/protobuf"
+          - "media-service/internal/handler/middleware"
+          - "media-service/internal/service"
+          - "media-service/pkg/media_service"
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0

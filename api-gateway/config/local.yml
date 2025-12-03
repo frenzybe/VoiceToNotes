@@ -1,0 +1,13 @@
+env: local
+http_port: 8080
+
+user_service_grpc_host: user-service
+user_service_grpc_port: 50051
+
+media_service_grpc_host: media-service
+media_service_grpc_port: 50052
+
+transcription_service_grpc_host: transcription-service
+transcription_service_grpc_port: 50053
+
+jwt_secret: test-secret

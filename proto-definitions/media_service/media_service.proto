@@ -1,0 +1,95 @@
+syntax = "proto3";
+
+package media_service;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "validate/validate.proto";
+
+option go_package = "media-service/pkg/media_service";
+
+service MediaService {
+    rpc UploadMedia(stream UploadMediaRequest) returns (UploadMediaResponse) {
+        option (google.api.http) = {
+            post: "/api/v1/media"
+            body: "*"
+        };
+    }
+    rpc GetMediaList(GetMediaListRequest) returns (GetMediaListResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/media"
+        };
+    }
+    rpc GetMediaRecord(GetMediaRecordRequest) returns (MediaRecord) {
+        option (google.api.http) = {
+            get: "/api/v1/media/{file_id}"
+        };
+    }
+    rpc DeleteMediaRecord(DeleteMediaRecordRequest) returns (DeleteMediaRecordResponse) {
+        option (google.api.http) = {
+            delete: "/api/v1/media/{file_id}"
+        };
+    }
+    rpc DownloadMedia(DownloadMediaRequest) returns (stream DownloadMediaResponse) {
+        option (google.api.http) = {
+            get: "/api/v1/media/{file_id}/download"
+        };
+    }
+}
+
+// First message contains metadata, subsequent messages contain file data
+message UploadMediaRequest {
+    oneof data {
+        UploadMediaMetadata metadata = 1;
+        bytes chunk = 2;
+    }
+}
+
+message UploadMediaMetadata {
+    string file_name = 1 [(validate.rules).string = {min_len: 1, max_len: 255}];
+    string content_type = 2 [(validate.rules).string = {min_len: 1, max_len: 100}];
+}
+
+message UploadMediaResponse {
+    string file_id = 1;
+    string message = 2;
+}
+
+message GetMediaRecordRequest {
+    string file_id = 1 [(validate.rules).string = {min_len: 1}];
+}
+
+message DeleteMediaRecordRequest {
+    string file_id = 1 [(validate.rules).string = {min_len: 1}];
+}
+
+message DeleteMediaRecordResponse {
+    string message = 1;
+}
+
+message DownloadMediaRequest {
+    string file_id = 1 [(validate.rules).string = {min_len: 1}];
+}
+
+message DownloadMediaResponse {
+    bytes chunk = 1;
+}
+
+message GetMediaListRequest {
+    // For pagination, if needed
+    int32 page_size = 1;
+    int32 page_number = 2;
+}
+
+message GetMediaListResponse {
+    repeated MediaRecord records = 1;
+}
+
+message MediaRecord {
+    string id = 1;
+    string user_id = 2;
+    string file_name = 3;
+    string file_id = 4;
+    google.protobuf.Timestamp created_at = 5;
+    string content_type = 6;
+}

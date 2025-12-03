@@ -1,0 +1,83 @@
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+
+linters:
+  enable:
+    - asciicheck
+    - bodyclose
+    - depguard
+    - dogsled
+    - dupl
+    - errcheck
+    - exhaustive
+    - funlen
+    - gochecknoinits
+    - goconst
+    - gocritic
+    - gocyclo
+    - gofmt
+    - goimports
+    - goprintffuncname
+    - gosec
+    - gosimple
+    - govet
+    - ineffassign
+    - misspell
+    - nakedret
+    - noctx
+    - nolintlint
+    - staticcheck
+    - stylecheck
+    - typecheck
+    - unconvert
+    - unparam
+    - unused
+    - whitespace
+
+linters-settings:
+  depguard:
+    rules:
+      main:
+        files:
+          - "main.go"
+        allow:
+          - $standard
+          - "api-gateway/handler"
+          - "api-gateway/internal/config"
+          - "api-gateway/internal/middleware"
+          - "api-gateway/pkg/media_service"
+          - "api-gateway/pkg/user_service"
+          - "github.com/gin-gonic/gin"
+          - "google.golang.org/grpc"
+      handler:
+        files:
+          - "handler/**"
+        allow:
+          - $standard
+          - "api-gateway/pkg/media_service"
+          - "api-gateway/pkg/user_service"
+          - "github.com/gin-gonic/gin"
+          - "google.golang.org/grpc"
+          - "google.golang.org/protobuf"
+          - "google.golang.org/genproto/googleapis/rpc/status" # For the user_handler.go switch(st.Code())
+          - "api-gateway/internal/middleware"
+      config:
+        files:
+          - "internal/config/**"
+        allow:
+          - $standard
+          - "github.com/ilyakaznacheev/cleanenv"
+      middleware:
+        files:
+          - "internal/middleware/**"
+        allow:
+          - $standard
+          - "github.com/gin-gonic/gin"
+          - "github.com/golang-jwt/jwt/v5"
+          - "google.golang.org/grpc"
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0

@@ -1,0 +1,110 @@
+syntax = "proto3";
+
+package user_service;
+
+option go_package = "user-service/pkg/user_service";
+
+import "validate/validate.proto";
+
+service UserService {
+    rpc Register(RegisterRequest) returns (RegisterResponse);
+    rpc ConfirmRegistration(ConfirmRegistrationRequest) returns (ConfirmRegistrationResponse);
+    rpc Login(LoginRequest) returns (LoginResponse);
+    rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
+    rpc RequestPasswordReset(RequestPasswordResetRequest) returns (RequestPasswordResetResponse);
+    rpc ConfirmPasswordReset(ConfirmPasswordResetRequest) returns (ConfirmPasswordResetResponse);
+    rpc UpdateEmail(UpdateEmailRequest) returns (UpdateEmailResponse);
+    rpc UpdateUsername(UpdateUsernameRequest) returns (UpdateUsernameResponse);
+    rpc GetUser(GetUserRequest) returns (GetUserResponse);
+    rpc ChangePassword(ChangePasswordRequest) returns (ChangePasswordResponse);
+}
+
+message ChangePasswordRequest {
+    string old_password = 1 [(validate.rules).string = {min_len: 1}];
+    string new_password = 2 [(validate.rules).string = {min_len: 8, max_len: 50}];
+}
+
+message ChangePasswordResponse {
+    string message = 1;
+}
+
+message GetUserRequest {
+    string user_id = 1 [(validate.rules).string = {min_len: 1}];
+}
+
+message GetUserResponse {
+    string user_id = 1;
+    string username = 2;
+    string email = 3;
+}
+
+message RegisterRequest {
+    string username = 1 [(validate.rules).string = {min_len: 3, max_len: 30}];
+    string email = 2 [(validate.rules).string.email = true];
+    string password = 3 [(validate.rules).string = {min_len: 8, max_len: 50}];
+}
+
+message RegisterResponse {
+    string user_id = 1;
+    string message = 2;
+}
+
+message ConfirmRegistrationRequest {
+    string confirmation_token = 1 [(validate.rules).string = {min_len: 1}];
+}
+
+message ConfirmRegistrationResponse {
+    string message = 1;
+}
+
+message LoginRequest {
+    string email = 1 [(validate.rules).string.email = true];
+    string password = 2 [(validate.rules).string = {min_len: 1}];
+}
+
+message LoginResponse {
+    string access_token = 1;
+    string refresh_token = 2;
+}
+
+message RefreshTokenRequest {
+    string refresh_token = 1 [(validate.rules).string = {min_len: 1}];
+}
+
+message RefreshTokenResponse {
+    string access_token = 1;
+    string refresh_token = 2;
+}
+
+message RequestPasswordResetRequest {
+    string email = 1 [(validate.rules).string.email = true];
+}
+
+message RequestPasswordResetResponse {
+    string message = 1;
+}
+
+message ConfirmPasswordResetRequest {
+    string reset_token = 1 [(validate.rules).string = {min_len: 1}];
+    string new_password = 2 [(validate.rules).string = {min_len: 8, max_len: 50}];
+}
+
+message ConfirmPasswordResetResponse {
+    string message = 1;
+}
+
+message UpdateEmailRequest {
+    string new_email = 2 [(validate.rules).string.email = true];
+}
+
+message UpdateEmailResponse {
+    string message = 1;
+}
+
+message UpdateUsernameRequest {
+    string new_username = 2 [(validate.rules).string = {min_len: 3, max_len: 30}];
+}
+
+message UpdateUsernameResponse {
+    string message = 1;
+}
